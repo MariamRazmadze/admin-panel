@@ -3,6 +3,8 @@ import { Geist_Mono, Noto_Sans_Georgian } from "next/font/google";
 import "./globals.css";
 import AppSideBar from "@/components/AppSideBar";
 import Navbar from "@/components/Navbar";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { SidebarProvider } from "@/components/ui/sidebar";
 
 const notoSansGeorgian = Noto_Sans_Georgian({
   variable: "--font-sans",
@@ -24,13 +26,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="ka"
       className={`${notoSansGeorgian.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex ">
-        <AppSideBar />
-        <main className="w-full">
-          <Navbar />
-          <div className="px-4"> {children}</div>
-        </main>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <SidebarProvider>
+            <AppSideBar />
+            <main className="w-full">
+              <Navbar />
+              <div className="px-4"> {children}</div>
+            </main>
+          </SidebarProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
