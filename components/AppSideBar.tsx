@@ -7,12 +7,16 @@ import {
   LayoutDashboard,
   User2,
   ChevronUp,
+  Plus,
+  Projector,
+  ChevronDown,
 } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupAction,
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
@@ -28,6 +32,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "./ui/collapsible";
 
 const items = [
   { title: "მთავარი", url: "/", icon: Home },
@@ -40,7 +49,7 @@ const items = [
 export default function AppSideBar() {
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
+      <SidebarHeader className="py-4">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link href="/" />}>
@@ -67,6 +76,54 @@ export default function AppSideBar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>პროექტები</SidebarGroupLabel>
+          <SidebarGroupAction>
+            <Plus /> <span className="sr-only">პროექტის დამატება</span>
+          </SidebarGroupAction>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton render={<Link href="/#" />}>
+                  <Projector /> ყველა პროექტის ნახვა
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton render={<Link href="/#" />}>
+                  <Plus /> პროექტის დამატება
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        {/* Collapsible */}
+        <Collapsible>
+          <SidebarGroup>
+            <SidebarGroupLabel
+              render={<CollapsibleTrigger />}
+              className="group/trigger"
+            >
+              ჩაკეცვადი ჯგუფი
+              <ChevronDown className="ml-auto transition-transform group-data-[panel-open]/trigger:rotate-180" />
+            </SidebarGroupLabel>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton render={<Link href="/#" />}>
+                      <Projector /> ყველა პროექტის ნახვა
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton render={<Link href="/#" />}>
+                      <Plus /> პროექტის დამატება
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
