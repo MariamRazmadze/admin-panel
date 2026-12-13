@@ -1,5 +1,6 @@
 import { AppAreaChart } from "@/components/AppAreaChart";
 import { AppBarChart } from "@/components/AppBarChart";
+import { AppPieChart } from "@/components/AppPieChart";
 
 export default function HomePage() {
   return (
@@ -7,7 +8,9 @@ export default function HomePage() {
       <div className="bg-primary-foreground p-4 rounded-lg lg:col-span-2 xl:col-span-1 2xl:col-span-2">
         <AppBarChart />
       </div>
-      <div className="bg-primary-foreground p-4 rounded-lg">Test</div>
+      <div className="bg-primary-foreground p-4 rounded-lg">
+        <AppPieChart />
+      </div>
       <div className="bg-primary-foreground p-4 rounded-lg">Test</div>
       <div className="bg-primary-foreground p-4 rounded-lg">Test</div>
       <div className="bg-primary-foreground p-4 rounded-lg lg:col-span-2 xl:col-span-1 2xl:col-span-2">
