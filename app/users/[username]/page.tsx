@@ -12,8 +12,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import Link from "next/link";
 import { BadgeCheck, Candy, Citrus, Shield } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import EditUser from "@/components/EditUser";
 
 export default function SingleUserPage() {
   return (
@@ -105,7 +110,47 @@ export default function SingleUserPage() {
             </div>
           </div>
           {/* Information Container */}
-          <div className="bg-primary-foreground p-4 rounded-lg">Info</div>
+          <div className="bg-primary-foreground p-4 rounded-lg">
+            <div className="flex items-center justify-between">
+              <h1 className="text-xl font-semibold">მომხმარებლის ინფორმაცია</h1>
+              <Sheet>
+                <SheetTrigger render={<Button />}>რედაქტირება</SheetTrigger>
+                <EditUser />
+              </Sheet>
+            </div>
+
+            <div className="space-y-4 mt-4">
+              <div className="flex flex-col gap-2 mb-8">
+                <p className="text-sm text-muted-foreground">
+                  პროფილის შევსების დონე
+                </p>
+                <Progress value={70} />
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-bold">მომხმარებლის სახელი:</span>
+                <span className="">მარიამ რაზმაძე</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-bold">ელ.ფოსტა:</span>
+                <span className="">test@gmail.com</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-bold">ტელეფონის ნომერი:</span>
+                <span className="">599123123</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-bold">მისამართი:</span>
+                <span className="">სატესტო მისამართი</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-bold">როლი:</span>
+                <Badge>ადმინისტრატორი</Badge>
+              </div>
+            </div>
+            <p className="text-sm text-muted-foreground mt-4">
+              გაწევრიანდა 12/18/2026-ში
+            </p>
+          </div>
           {/* Card List Container */}
           <div className="bg-primary-foreground p-4 rounded-lg">
             <CardList title="Recent Transactions" />
